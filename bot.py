@@ -1,3 +1,4 @@
+import asyncio
 import html
 import os
 import re
@@ -193,6 +194,9 @@ def main() -> None:
         raise RuntimeError("Define TELEGRAM_BOT_TOKEN en tus variables de entorno.")
 
     start_health_server()
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+
     app = Application.builder().token(token).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_text))

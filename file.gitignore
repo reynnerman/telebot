@@ -1,3 +1,8 @@
 __pycache__/
-*.db
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
 .env
+downloads/
+*.part
